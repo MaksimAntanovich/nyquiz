@@ -3,8 +3,9 @@
   --ivory: #fff3da;
   --display: Georgia, "Times New Roman", serif;
   --control: clamp(42px, 6.7vh, 78px);
+  --winter: url("./media/winter.png");
   color: #f5f5f6;
-  background: #020e24 url("./media/winter.png") center / 100% 100% no-repeat;
+  background: #020e24 var(--winter) center / 100% 100% no-repeat;
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -116,9 +117,30 @@ li::marker {
   object-fit: contain;
 }
 
+@media (aspect-ratio > 6/5) {
+  /* Keep the scoring line clear of the treetops on the opening slide. */
+  #rules { font-size: .93em; }
+
+  /* On tall screens the two existing background layers serve as the foreground. */
+  body:has(#reveal img)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--winter) center / 100% 100% no-repeat;
+  }
+}
+
+body:has(#reveal img)::before,
+body:has(#reveal img)::after {
+  filter: url(#winter-foreground);
+  pointer-events: none;
+  z-index: 1;
+}
+
 nav {
   /* Keep the slide text above the snowy hills when the controls are hidden. */
   visibility: hidden;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -181,7 +203,7 @@ button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
     inset: 0 0 auto;
     z-index: -1;
     height: min(32vw, 29vh);
-    background: url("./media/winter.png") top / 100% auto no-repeat;
+    background: var(--winter) top / 100% auto no-repeat;
     mask-image: linear-gradient(black 36%, transparent);
   }
   body::after {
@@ -191,7 +213,7 @@ button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
   }
   main { font-size: clamp(17px, 3.4vw, 3.1vh); }
   section { width: 82vw; }
-  h1 { font-size: 4.4em; }
+  h1 { font-size: min(4.4em, 16vw); }
   #question h2, #reveal h2 { font-size: 3em; }
   #descriptor { font-size: 1.75em; }
   ol { font-size: 1.1em; }
