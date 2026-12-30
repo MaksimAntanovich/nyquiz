@@ -53,7 +53,7 @@ section {
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
 }
 
-h1, #question h2 {
+h1, #question h2, #reveal h2 {
   font: normal 5.35em/1.03 var(--display);
   color: var(--ivory);
   letter-spacing: -.035em;
@@ -81,7 +81,7 @@ h1, #question h2 {
 }
 .ornament::after { transform: rotate(180deg); }
 
-#question h2 {
+#question h2, #reveal h2 {
   font-size: 4em;
   margin: .3em 0;
 }
@@ -192,7 +192,7 @@ button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
   main { font-size: clamp(17px, 3.4vw, 3.1vh); }
   section { width: 82vw; }
   h1 { font-size: 4.4em; }
-  #question h2 { font-size: 3em; }
+  #question h2, #reveal h2 { font-size: 3em; }
   #descriptor { font-size: 1.75em; }
   ol { font-size: 1.1em; }
   nav {

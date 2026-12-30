@@ -7,7 +7,7 @@ const questions = [
       "Рэвалюцыя дала мне працу",
       "Майму суперніку патрэбна цэлая каманда, а мне толькі дапамога маіх жывёл і блізкага чалавека.",
     ],
-    gif: "dedmoroz.gif",
+    answer: "Дзед Мароз",
   },
   {
     descriptor: "кароль",
@@ -80,12 +80,19 @@ const fullscreen = document.querySelector("#fullscreen");
 const current = document.querySelector("#current");
 document.querySelector("#total").textContent = lastSlide + 1;
 
-function showAnswer(filename, index) {
+function showAnswer({ gif, answer }, index) {
+  if (answer) {
+    const heading = document.createElement("h2");
+    heading.textContent = answer;
+    reveal.append(heading);
+    return;
+  }
+
   const image = new Image();
   image.alt = `Адказ на пытанне ${index}`;
   image.onerror = () => image.replaceWith("Не ўдалося загрузіць выяву.");
   reveal.append(image);
-  image.src = `./media/${filename}`;
+  image.src = `./media/${gif}`;
 }
 
 function showSlide(number) {
@@ -110,7 +117,7 @@ function showSlide(number) {
     question.querySelector("h2").textContent = title;
     document.querySelector("#descriptor").textContent = `(${item.descriptor})`;
   } else if (stage === 3) {
-    showAnswer(item.gif, index);
+    showAnswer(item, index);
   } else {
     clues.querySelector("h2").textContent = title;
     first.textContent = item.clues[0];
