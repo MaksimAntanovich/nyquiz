@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="be">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Персанажы — Навагодні квіз</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./quiz.js"></script>
+</head>
+<body>
+  <main aria-live="polite" aria-atomic="true">
+    <section id="rules">
+      <p class="eyebrow">Навагодні квіз</p>
+      <h1>Персанажы</h1>
+      <p>Усе асобы, згаданыя ў квізе, існуюць толькі ў рэальнасці адпаведных мастацкіх твораў.</p>
+      <p>На кожнага персанажа даецца две падказкі ў форме сцвярджэнняў ад першай асобы.</p>
+      <div class="ornament" aria-hidden="true"></div>
+      <p>Адгадалі з першай падказкі - атрымліваеце <strong>1 бал</strong>, з другой - <strong>палову</strong>.</p>
+    </section>
+    <section id="question" hidden>
+      <p class="eyebrow">Персанажы</p>
+      <h2></h2>
+      <div class="ornament" aria-hidden="true"></div>
+      <p id="descriptor"></p>
+    </section>
+    <section id="clues" hidden>
+      <h2 class="eyebrow"></h2>
+      <ol>
+        <li></li>
+        <li hidden></li>
+      </ol>
+    </section>
+    <section id="reveal" hidden></section>
+  </main>
+
+  <nav aria-label="Кіраванне прэзентацыяй">
+    <button id="back" aria-label="Папярэдні слайд" title="Папярэдні слайд (←)" disabled></button>
+    <span id="counter"><span id="current">01</span> <span class="slash">/</span> <span id="total"></span></span>
+    <button id="next" aria-label="Наступны слайд" title="Наступны слайд (→)"></button>
+    <button id="fullscreen" aria-label="На ўвесь экран" title="На ўвесь экран" hidden></button>
+  </nav>
+</body>
+</html>

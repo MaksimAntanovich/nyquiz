@@ -1,0 +1,210 @@
+:root {
+  --gold: #f8ce81;
+  --ivory: #fff3da;
+  --display: Georgia, "Times New Roman", serif;
+  --control: clamp(42px, 6.7vh, 78px);
+  color: #f5f5f6;
+  background: #020e24 url("./media/winter.png") center / 100% 100% no-repeat;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none; }
+body, h1, h2, p, ol { margin: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  text-align: center;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  font-size: min(2.06vw, 3.65vh);
+  line-height: 1.4;
+  padding: 3vh 0 1vh;
+}
+
+section {
+  width: 61vw;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.3em;
+  color: var(--gold);
+  font-size: .59em;
+  font-weight: 600;
+  letter-spacing: .27em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before, .eyebrow::after {
+  content: "";
+  width: .66em;
+  height: .66em;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+h1, #question h2 {
+  font: normal 5.35em/1.03 var(--display);
+  color: var(--ivory);
+  letter-spacing: -.035em;
+  margin: .06em 0 .23em;
+}
+
+#rules p + p { margin-top: .68em; }
+#rules strong { color: var(--gold); white-space: nowrap; }
+
+.ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2em;
+  height: 1.42em;
+  margin: .74em auto;
+  background: url("./media/snowflake.svg") center / contain no-repeat;
+}
+
+.ornament::before, .ornament::after {
+  content: "";
+  width: 4.2em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.ornament::after { transform: rotate(180deg); }
+
+#question h2 {
+  font-size: 4em;
+  margin: .3em 0;
+}
+
+#descriptor {
+  font: italic 2.2em/1.15 var(--display);
+  color: var(--gold);
+}
+
+#clues .eyebrow { font-size: .75em; }
+ol {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  height: 52vh;
+  margin-top: 6vh;
+  text-align: left;
+  text-wrap: pretty;
+  padding-left: 1.7em;
+  font-size: 1.28em;
+  line-height: 1.32;
+}
+li { padding-left: .35em; }
+li::marker {
+  font: italic 1.35em var(--display);
+  color: var(--gold);
+}
+
+#reveal img {
+  display: block;
+  width: 100%;
+  height: 78vh;
+  object-fit: contain;
+}
+
+nav {
+  /* Keep the slide text above the snowy hills when the controls are hidden. */
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(.5 * var(--control));
+  padding: 1vh 0 5vh;
+  font-variant-numeric: tabular-nums;
+  font-size: calc(.37 * var(--control));
+  letter-spacing: .06em;
+  color: #b7c3d6;
+}
+
+nav.controls-visible { visibility: visible; }
+
+#current { color: var(--ivory); font-weight: 600; }
+.slash { margin: 0 .21em; color: #828ea2; }
+
+button {
+  background: #07162ee6;
+  width: var(--control);
+  height: var(--control);
+  border: 1px solid #f8ce8199;
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color .16s, border-color .16s;
+}
+
+button::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: url("./media/arrow.svg") center / 49% no-repeat;
+}
+button:disabled { opacity: .46; cursor: default; }
+button:enabled:hover { background-color: #243856; border-color: var(--gold); }
+button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+#back::before { transform: rotate(180deg); }
+#next { background-color: var(--gold); }
+#next::before { filter: brightness(.1); }
+#next:enabled:hover { background-color: #ffe5ad; }
+
+#fullscreen {
+  position: absolute;
+  right: 2.5vw;
+  border-color: #ffffff55;
+}
+#fullscreen::before { background-image: url("./media/expand.svg"); }
+:fullscreen #fullscreen::before { background-image: url("./media/collapse.svg"); }
+
+@media (max-aspect-ratio: 6/5) {
+  :root {
+    --control: clamp(42px, 11vw, 56px);
+    background-image: none;
+  }
+  /* Keep the ornaments and snowy hills at opposite ends on tall screens. */
+  body { position: relative; }
+  body::before, body::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: min(32vw, 29vh);
+    background: url("./media/winter.png") top / 100% auto no-repeat;
+    mask-image: linear-gradient(black 36%, transparent);
+  }
+  body::after {
+    inset: auto 0 0;
+    background-position: bottom;
+    mask-image: linear-gradient(transparent, black 84%);
+  }
+  main { font-size: clamp(17px, 3.4vw, 3.1vh); }
+  section { width: 82vw; }
+  h1 { font-size: 4.4em; }
+  #question h2 { font-size: 3em; }
+  #descriptor { font-size: 1.75em; }
+  ol { font-size: 1.1em; }
+  nav {
+    background: linear-gradient(transparent, #020e24bb 45%);
+    padding: 3vh 0;
+    gap: 4vw;
+  }
+  #fullscreen { right: 3vw; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --control: 34px; }
+  nav { padding-bottom: 2vh; }
+  #reveal img { height: 73vh; }
+}
