@@ -9,17 +9,6 @@
   <script defer src="./quiz.js"></script>
 </head>
 <body>
-  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
-    <defs>
-      <!-- Keep the winter artwork's colors and fade out the navy sky (green channel 11–13). -->
-      <filter id="winter-foreground" color-interpolation-filters="sRGB">
-        <feColorMatrix values="1 0 0 0 0
-                               0 1 0 0 0
-                               0 0 1 0 0
-                               0 16 0 0 -1"/>
-      </filter>
-    </defs>
-  </svg>
   <main aria-live="polite" aria-atomic="true">
     <section id="rules">
       <p class="eyebrow">Навагодні квіз</p>
@@ -38,11 +27,16 @@
     <section id="clues" hidden>
       <h2 class="eyebrow"></h2>
       <ol>
-        <li></li>
-        <li hidden></li>
+        <li><span></span></li>
+        <li hidden><span></span></li>
       </ol>
     </section>
     <section id="reveal" hidden></section>
+    <section id="closing" hidden>
+      <h2>Дзякуй</h2>
+      <p>Цікавых пытанняў і заслужаных перамог усем нам у новым годзе!</p>
+      <video src="./media/2027.mp4" preload="none" muted loop playsinline aria-label="Новы 2027 год"></video>
+    </section>
   </main>
 
   <nav aria-label="Кіраванне прэзентацыяй">
